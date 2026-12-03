@@ -1,47 +1,49 @@
 # nist-ai-rmf-control-map
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![CI](https://github.com/Trysac/sk057-nist-ai-rmf-control-map/actions/workflows/ci.yml/badge.svg)](https://github.com/Trysac/sk057-nist-ai-rmf-control-map/actions/workflows/ci.yml)
+Map an AI project to NIST AI RMF functions (Govern, Map, Measure, Manage) with controls and
+repo evidence, and list gaps. Deterministic, no network, no environment reads.
 
-Map an AI project to NIST AI RMF functions (Govern, Map, Measure, Manage) with controls and repo evidence, and list gaps. Not legal advice; framework data carries a verification date
-
-## Problem
-
-Describe in two or three sentences the concrete problem this utility solves, who hits it, and what
-they do today without it. Replace this paragraph when the first real feature lands.
+Not legal advice. Framework data last verified: 2026-12-03. The tool never certifies
+conformity; it says what the project file covers and what needs a human review.
 
 ## Install
 
-```elixir
-# mix.exs
-def deps do
-  [{:trysac_nist_ai_rmf_control_map, "~> 0.1"}]
-end
+Elixir 1.20+ with Erlang/OTP 29:
+
+```sh
+mix deps.get
+mix compile
 ```
 
-Until it is published on Hex, point the dependency at a release tag:
-`{:trysac_nist_ai_rmf_control_map, git: "https://github.com/Trysac/sk057-nist-ai-rmf-control-map", tag: "v0.1.0"}`. Requires Elixir 1.20 or newer on
-Erlang/OTP 29. No dependencies outside the Elixir standard library.
+The Lite skill needs no build: `sh skill/nist-ai-rmf-control-map/scripts/gaps.sh ai-project.yaml`.
 
 ## Usage
 
-```elixir
-# normalize trims surrounding whitespace and lower-cases the text.
-Trysac.NistAiRmfControlMap.Text.normalize("  Hello World ")
-#=> "hello world"
-
-# Blank input is rejected explicitly instead of returning an empty string.
-Trysac.NistAiRmfControlMap.Text.normalize("   ")
-#=> ** (Trysac.NistAiRmfControlMap.BlankInputError) input is blank
+```sh
+mix run -e 'Trysac.NistAiRmfControlMap.CLI.main(System.argv())' -- map ai-project.yaml --repo .
 ```
 
-## Documentation
+Commands (`rmfmap` is the name used in the docs for this entry point):
 
-- [Architecture](docs/ARCHITECTURE.md) and [decisions](docs/decisions/)
-- [Testing](docs/TESTING.md) and [security](docs/SECURITY.md)
-- [Project record](docs/PROJECT.md) and [stack](docs/STACK.md)
-- [Changelog](CHANGELOG.md) and [contributing guide](CONTRIBUTING.md)
+- `map <file> [--repo DIR] [--format json|md] [--as-of YYYY-MM-DD]`
+- `report <file>` (Markdown matrix with a questionnaire draft)
+- `rules`
 
-## License
+With a project that lacks monitoring, the JSON output contains (abridged):
 
-[MIT](LICENSE) (c) 2026 Miguel Gomez
+```json
+"gaps":[{"category":"MANAGE 4","control":"MAN-MONITOR","function":"MANAGE",
+"message":"no post-deployment monitoring","proposed_control":"Define what is monitored
+after deployment and who reviews it in monitoring.plan.","rule":"SK057-R06"}]
+```
+
+Every report covers the four functions and carries the notice and the verification date.
+See `docs/usage.md` and `docs/rules.md`.
+
+## Exit codes
+
+| Code | Meaning |
+|---|---|
+| 0 | No gaps |
+| 1 | Gaps found |
+| 2 | Usage error (bad arguments, unreadable file, invalid YAML) |
