@@ -1,0 +1,16 @@
+# nist-ai-rmf-control-map
+
+> Map an AI project to NIST AI RMF functions (Govern, Map, Measure, Manage) with controls and repo evidence, and list gaps. Not legal advice; framework data carries a verification date Hex package `trysac_nist_ai_rmf_control_map`, module `Trysac.NistAiRmfControlMap`, MIT licensed, Elixir
+> >= 1.20 on Erlang/OTP 29, standard library only.
+
+## Docs
+
+- [README](README.md): problem, install, usage example
+- [AGENTS](AGENTS.md): commands, folder map, conventions, limits
+- [Architecture](docs/ARCHITECTURE.md): shape of the library and its public API
+- [Testing](docs/TESTING.md): how to run and extend the tests
+
+## Optional
+
+- [Stack](docs/STACK.md): tools used and discarded
+- [Changelog](CHANGELOG.md): release history
