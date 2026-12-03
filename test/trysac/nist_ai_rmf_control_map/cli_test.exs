@@ -104,7 +104,18 @@ defmodule Trysac.NistAiRmfControlMap.CLITest do
     assert md =~ "Not legal advice."
     assert {0, md_ok} = CLI.run(["report", project(dir, Fixtures.complete())])
     assert md_ok =~ "None."
-    assert {0, json} = CLI.run(["report", file |> Path.dirname() |> Path.join("ai-project.yaml") |> then(fn _ -> project(dir, Fixtures.complete()) end), "--format", "json"])
+
+    assert {0, json} =
+             CLI.run([
+               "report",
+               file
+               |> Path.dirname()
+               |> Path.join("ai-project.yaml")
+               |> then(fn _ -> project(dir, Fixtures.complete()) end),
+               "--format",
+               "json"
+             ])
+
     assert decode(json)["gaps"] == []
   end
 

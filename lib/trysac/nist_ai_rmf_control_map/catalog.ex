@@ -80,8 +80,7 @@ defmodule Trysac.NistAiRmfControlMap.Catalog do
       name: "Framework data verified within 180 days",
       path: [],
       message: "framework data not verified within 180 days",
-      proposal:
-        "Re-check the framework data against the current published text and update the verification date."
+      proposal: "Re-check the framework data against the current published text and update the verification date."
     }
   ]
 
