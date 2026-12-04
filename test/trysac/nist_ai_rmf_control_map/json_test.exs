@@ -21,7 +21,7 @@ defmodule Trysac.NistAiRmfControlMap.JsonTest do
   end
 
   test "output round-trips through the OTP decoder" do
-    term = %{"x" => [true, nil, "q\""], "y" => 3}
+    term = %{"x" => [true, false, "q\""], "y" => 3}
     assert :json.decode(Json.encode(term)) == term
   end
 end

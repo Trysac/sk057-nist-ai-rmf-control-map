@@ -17,7 +17,7 @@ defmodule Trysac.NistAiRmfControlMap.SkillScriptTest do
 
   defp run(dir, content) do
     file = Fixtures.write(dir, "ai-project.yaml", content)
-    {out, code} = System.cmd("sh", [@script, file])
+    {out, code} = System.cmd("sh", [@script, file], env: [{"LC_ALL", "C"}])
     {file, String.split(out, "\n", trim: true), code}
   end
 
@@ -69,10 +69,11 @@ defmodule Trysac.NistAiRmfControlMap.SkillScriptTest do
   end
 
   test "usage errors exit 2", %{dir: dir} do
-    assert {out, 2} = System.cmd("sh", [@script], stderr_to_stdout: true)
+    opts = [stderr_to_stdout: true, env: [{"LC_ALL", "C"}]]
+    assert {out, 2} = System.cmd("sh", [@script], opts)
     assert out =~ "usage"
-    assert {out, 2} = System.cmd("sh", [@script, Path.join(dir, "nope.yaml")], stderr_to_stdout: true)
+    assert {out, 2} = System.cmd("sh", [@script, Path.join(dir, "nope.yaml")], opts)
     assert out =~ "cannot read"
-    assert {_, 2} = System.cmd("sh", [@script, dir], stderr_to_stdout: true)
+    assert {_, 2} = System.cmd("sh", [@script, dir], opts)
   end
 end

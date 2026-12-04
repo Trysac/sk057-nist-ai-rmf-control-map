@@ -87,11 +87,11 @@ defmodule Trysac.NistAiRmfControlMap.Yaml do
     list(rest, indent, [scalar(item) | acc])
   end
 
-  defp list([{deeper, _, no} | _], indent, _acc) when deeper > indent do
+  defp list([{deeper, _, no} | _], indent, _) when deeper > indent do
     throw({:yaml, no, "unexpected indentation"})
   end
 
-  defp list(rest, _indent, acc), do: {Enum.reverse(acc), rest}
+  defp list(rest, _, acc), do: {Enum.reverse(acc), rest}
 
   defp map([{indent, text, no} | rest], indent, acc) do
     case split_key(text) do
@@ -101,11 +101,11 @@ defmodule Trysac.NistAiRmfControlMap.Yaml do
     end
   end
 
-  defp map([{deeper, _, no} | _], indent, _acc) when deeper > indent do
+  defp map([{deeper, _, no} | _], indent, _) when deeper > indent do
     throw({:yaml, no, "unexpected indentation"})
   end
 
-  defp map(rest, _indent, acc), do: {acc, rest}
+  defp map(rest, _, acc), do: {acc, rest}
 
   defp nested(key, [{child, _, _} | _] = rest, indent, acc, no) when child > indent do
     {value, remaining} = block(rest)

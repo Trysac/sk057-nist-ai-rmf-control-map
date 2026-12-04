@@ -11,12 +11,16 @@ defmodule Trysac.NistAiRmfControlMap.Fixtures do
     {"SK057-R06", "monitoring:\n  plan: docs/monitoring.md\n"}
   ]
 
+  @spec rule_ids() :: [String.t()]
   def rule_ids, do: Enum.map(@sections, &elem(&1, 0))
 
+  @spec complete() :: String.t()
   def complete, do: build([])
 
+  @spec without(String.t()) :: String.t()
   def without(rule_id), do: build([rule_id])
 
+  @spec tmp_dir() :: String.t()
   def tmp_dir do
     dir = Path.join(System.tmp_dir!(), "rmfmap-#{System.unique_integer([:positive])}")
     File.rm_rf!(dir)
@@ -24,6 +28,7 @@ defmodule Trysac.NistAiRmfControlMap.Fixtures do
     dir
   end
 
+  @spec write(String.t(), String.t(), String.t()) :: String.t()
   def write(dir, name, content) do
     path = Path.join(dir, name)
     File.mkdir_p!(Path.dirname(path))

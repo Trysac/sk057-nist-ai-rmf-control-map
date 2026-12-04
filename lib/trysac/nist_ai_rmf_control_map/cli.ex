@@ -22,7 +22,7 @@ defmodule Trysac.NistAiRmfControlMap.CLI do
   def run(argv) when is_list(argv) do
     case OptionParser.parse(argv, strict: [format: :string, repo: :string, as_of: :string]) do
       {opts, args, []} -> dispatch(args, opts)
-      {_opts, _args, _invalid} -> usage_error("invalid option")
+      {_, _, _} -> usage_error("invalid option")
     end
   end
 
@@ -50,7 +50,7 @@ defmodule Trysac.NistAiRmfControlMap.CLI do
 
   defp dispatch(["map", file], opts), do: analyze_file(file, opts, "json", false)
   defp dispatch(["report", file], opts), do: analyze_file(file, opts, "md", true)
-  defp dispatch(_args, _opts), do: usage_error("unknown command or wrong arguments")
+  defp dispatch(_, _), do: usage_error("unknown command or wrong arguments")
 
   defp analyze_file(file, opts, default_format, report?) do
     with {:ok, fmt} <- format(opts, default_format),
@@ -65,7 +65,7 @@ defmodule Trysac.NistAiRmfControlMap.CLI do
   end
 
   defp exit_code(%{gaps: []}), do: 0
-  defp exit_code(_result), do: 1
+  defp exit_code(_), do: 1
 
   defp format(opts, default) do
     case Keyword.get(opts, :format, default) do
@@ -108,7 +108,7 @@ defmodule Trysac.NistAiRmfControlMap.CLI do
     end
   end
 
-  defp parse_as_of(_raw), do: {:error, "as_of must be an ISO date (YYYY-MM-DD)"}
+  defp parse_as_of(_), do: {:error, "as_of must be an ISO date (YYYY-MM-DD)"}
 
   defp usage_error(message), do: {2, "error: #{message}\n" <> @usage}
 end

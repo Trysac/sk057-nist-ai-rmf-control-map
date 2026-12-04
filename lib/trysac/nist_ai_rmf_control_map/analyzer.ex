@@ -19,12 +19,19 @@ defmodule Trysac.NistAiRmfControlMap.Analyzer do
     as_of = Keyword.get(opts, :as_of)
     controls = Enum.map(Catalog.rules(), &control(&1, doc, as_of))
 
-    %{
+    controls
+    |> summary(doc, repo)
+    |> Map.merge(%{
       project: project(doc),
       as_of: as_of && Date.to_iso8601(as_of),
+      repo_scanned: repo != nil
+    })
+  end
+
+  defp summary(controls, doc, repo) do
+    %{
       framework_verified: Catalog.verified_string(),
       notice: Catalog.notice(),
-      repo_scanned: repo != nil,
       functions: Enum.map(Catalog.functions(), &function_row(&1, controls)),
       controls: Enum.map(controls, &Map.take(&1, [:id, :rule, :function, :category, :name, :status])),
       evidence: evidence(doc, repo),
@@ -58,9 +65,9 @@ defmodule Trysac.NistAiRmfControlMap.Analyzer do
     }
   end
 
-  defp check(%{id: "SK057-R07"}, _doc, nil), do: :ok
+  defp check(%{id: "SK057-R07"}, _, nil), do: :ok
 
-  defp check(%{id: "SK057-R07"}, _doc, as_of) do
+  defp check(%{id: "SK057-R07"}, _, as_of) do
     age = Date.diff(as_of, Catalog.verified())
 
     if age > Catalog.max_age_days() do
@@ -71,7 +78,7 @@ defmodule Trysac.NistAiRmfControlMap.Analyzer do
     end
   end
 
-  defp check(rule, doc, _as_of) do
+  defp check(rule, doc, _) do
     if present?(value(doc, rule.path)), do: :ok, else: {:gap, rule.message}
   end
 
@@ -99,7 +106,7 @@ defmodule Trysac.NistAiRmfControlMap.Analyzer do
     }
   end
 
-  defp evidence(_doc, nil), do: []
+  defp evidence(_, nil), do: []
 
   defp evidence(doc, repo) do
     entries =

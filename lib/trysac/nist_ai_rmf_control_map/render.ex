@@ -5,9 +5,9 @@ defmodule Trysac.NistAiRmfControlMap.Render do
 
   alias Trysac.NistAiRmfControlMap.{Catalog, Json}
 
-  @doc "Renders a result as `\"json\"` or `\"md\"`; `report?` adds the questionnaire section to Markdown."
+  @doc "Renders a result as json or md; report? adds the questionnaire section to Markdown."
   @spec render(map(), String.t(), boolean()) :: String.t()
-  def render(result, "json", _report?), do: Json.encode(result) <> "\n"
+  def render(result, "json", _), do: Json.encode(result) <> "\n"
   def render(result, "md", report?), do: markdown(result, report?)
 
   @doc "Renders the Markdown report."
@@ -20,7 +20,7 @@ defmodule Trysac.NistAiRmfControlMap.Render do
     Enum.join(sections, "\n\n") <> "\n"
   end
 
-  @doc "Renders the rule catalogue as `\"json\"` or `\"md\"`."
+  @doc "Renders the rule catalogue as json or md."
   @spec rules(String.t()) :: String.t()
   def rules("json") do
     rules = Enum.map(Catalog.rules(), &Map.drop(&1, [:path]))
