@@ -93,6 +93,6 @@ The property used `StreamData.uniq_list_of` over only 8 possible keys, which rai
 
 ## Hand fix
 
-- Cause: tests failed with a warning-as-error. test/trysac/nist_ai_rmf_control_map/fixtures.exs is not matched by the ExUnit test pattern and was never loaded, so mix warned and the module was undefined.
-- Fix: moved the Fixtures module into test/test_helper.exs and removed fixtures.exs.
+- Cause: tests failed with a warning-as-error. test/trysac/nist_ai_rmf_control_map/fixtures.exs was an empty file that does not match the ExUnit test pattern, so mix warned about it and the warning was an error.
+- Fix: removed the empty fixtures.exs; the Fixtures module stays in test/test_helper.exs.
 - Minutes: about 20.
