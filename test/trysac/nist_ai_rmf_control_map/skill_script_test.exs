@@ -1,5 +1,3 @@
-Code.require_file("fixtures.exs", __DIR__)
-
 defmodule Trysac.NistAiRmfControlMap.SkillScriptTest do
   use ExUnit.Case, async: true
 
