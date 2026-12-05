@@ -11,8 +11,9 @@ if [ ! -f "$file" ] || [ ! -r "$file" ]; then
   echo "error: cannot read input file" >&2
   exit 2
 fi
-# The path goes through ENVIRON, not -v: awk -v expands backslash escapes and would mangle Windows paths.
-GAPS_FILE="$file" awk '
+# awk -v expands backslash escapes, so double each backslash first to keep Windows paths intact.
+shown=$(printf '%s' "$file" | sed 's/\\/\\\\/g')
+awk -v file="$shown" '
 function value(line,   v) {
   v = line
   sub(/^[ ]*[A-Za-z_]+:[ ]*/, "", v)
@@ -23,7 +24,7 @@ function value(line,   v) {
 }
 function report(rule, key, text,   line) {
   line = (key in hline) ? hline[key] : 1
-  printf "%s:%d: %s %s\n", ENVIRON["GAPS_FILE"], line, rule, text
+  printf "%s:%d: %s %s\n", file, line, rule, text
   count++
 }
 /^[[:space:]]*(#|$)/ { next }
