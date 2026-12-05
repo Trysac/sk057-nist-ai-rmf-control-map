@@ -11,7 +11,9 @@ if [ ! -f "$file" ] || [ ! -r "$file" ]; then
   echo "error: cannot read input file" >&2
   exit 2
 fi
-awk -v file="$file" '
+# awk -v expands backslash escapes, so double each backslash first to keep Windows paths intact.
+shown=$(printf '%s' "$file" | sed 's/\\/\\\\/g')
+awk -v file="$shown" '
 function value(line,   v) {
   v = line
   sub(/^[ ]*[A-Za-z_]+:[ ]*/, "", v)
