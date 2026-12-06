@@ -1,6 +1,8 @@
 ---
 name: nist-ai-rmf-control-map
 description: "Map an AI project to NIST AI RMF functions (Govern, Map, Measure, Manage) with controls and repo evidence, and list gaps. Not legal advice; framework data carries a verification date. Use when mapping a project to the NIST AI RMF or answering a customer's AI questionnaire."
+metadata:
+  version: "1.0.0"
 ---
 
 # NIST AI RMF control map (Lite)
@@ -14,6 +16,14 @@ This skill is a self-assessment aid. It never certifies conformity; a human revi
 - "Which Govern controls am I missing?"
 - A US customer sends an AI questionnaire.
 - The repo has an `ai-project.yaml`.
+
+## When NOT to use
+
+- Legal compliance determinations: the map is not legal advice.
+- EU AI Act obligations: use eu-ai-act-classification-dossier.
+- Certifiable management system documentation: use iso42001-evidence-pack.
+- Threat modelling an agent in detail: use agent-threat-model.
+- Framework revisions newer than the verification date in the data file: check the current publication first.
 
 ## Agent flow
 
