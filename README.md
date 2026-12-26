@@ -17,6 +17,18 @@ mix compile
 
 The Lite skill needs no build: `sh skill/nist-ai-rmf-control-map/scripts/gaps.sh ai-project.yaml`.
 
+## Use it in an agent
+
+The skill is the folder `skill/nist-ai-rmf-control-map/`. Copy it to where your agent looks for skills; for Claude Code:
+
+```sh
+git clone --depth 1 https://github.com/Trysac/sk057-nist-ai-rmf-control-map.git
+mkdir -p ~/.claude/skills
+cp -r sk057-nist-ai-rmf-control-map/skill/nist-ai-rmf-control-map ~/.claude/skills/
+```
+
+Start a new session and ask for the task ("Map this project to the NIST AI RMF.") or call it by name: `/nist-ai-rmf-control-map`.
+
 ## Usage
 
 ```sh
